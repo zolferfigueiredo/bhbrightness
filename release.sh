@@ -91,12 +91,12 @@ echo "Release ready: $DMG"
   echo "Download link: https://url.zolfer.com/${loc##*c=}"
 }
 # The apps learn the newest version from releases/latest/download/latest.json, the same file the website reads, and show
-# the notes of each version after theirs: the newest 20 in release-notes/, newest first, as sort -V orders a beta's "-"
+# the notes of each version after theirs: every one in release-notes/, newest first, as sort -V orders a beta's "-"
 # written "~". A release leaves the betas' notes out, a beta keeps them. Older apps read only "version".
 for version in $(cd release-notes && printf '%s\n' *.json | sed 's/\.json$//;s/-/~/' | sort -rV | sed 's/~/-/'); do
   case $version in *-*) [ "$PRERELEASE" = true ] || continue ;; esac
   echo "release-notes/$version.json"
-done | head -n 20 > dist/notes.list
+done > dist/notes.list
 xargs cat < dist/notes.list | jq -cn --arg version "$VERSION" '{version: $version, notes: [inputs]}' > dist/latest.json
 jq -r '.en[] | "- " + .' "$NOTES" > dist/notes.md
 gh release create "v$VERSION" "$DMG" dist/latest.json -R zolferfigueiredo/bhbrightness --target "$(git rev-parse HEAD)" --title "$APPNAME $VERSION" --notes-file dist/notes.md --prerelease="$PRERELEASE"

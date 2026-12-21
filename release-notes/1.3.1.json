@@ -1,0 +1,16 @@
+{
+  "version": "1.3.1",
+  "date": "2026-10-28",
+  "de": ["Cmd-W und Cmd-Q schließen das vorderste Fenster."],
+  "en": ["Cmd-W and Cmd-Q close the window in front."],
+  "es": ["Cmd-W y Cmd-Q cierran la ventana de delante."],
+  "fr": ["Cmd-W et Cmd-Q ferment la fenêtre au premier plan."],
+  "it": ["Cmd-W e Cmd-Q chiudono la finestra in primo piano."],
+  "ja": ["Cmd-W と Cmd-Q で、いちばん手前のウインドウを閉じられます。"],
+  "ko": ["Cmd-W와 Cmd-Q로 맨 앞의 창을 닫을 수 있습니다."],
+  "pl": ["Cmd-W i Cmd-Q zamykają okno na wierzchu."],
+  "pt": ["Cmd-W e Cmd-Q fecham a janela da frente."],
+  "ru": ["Cmd-W и Cmd-Q закрывают окно на переднем плане."],
+  "uk": ["Cmd-W і Cmd-Q закривають вікно на передньому плані."],
+  "zh": ["Cmd-W 和 Cmd-Q 可以关闭最前面的窗口。"]
+}

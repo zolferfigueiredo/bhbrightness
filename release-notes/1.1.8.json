@@ -1,0 +1,124 @@
+{
+  "version": "1.1.8",
+  "date": "2026-10-02",
+  "de": [
+    "Dimmt das eingebaute Display unter seine niedrigste Helligkeit: Drück F1 weiter über die kleinste Stufe hinaus, um es dunkler zu machen, und F2, um zurückzukommen.",
+    "Ein weiterer Druck auf F1 nach der dunkelsten Stufe schaltet den Bildschirm aus.",
+    "Eine kleine Anzeige auf dem Bildschirm zeigt die Stufe beim Dimmen, und das Symbol in der Menüleiste bleibt auf den Displays hell, die du nicht benutzt.",
+    "Das Menü hat Beim Anmelden starten, Im Dock behalten und Über BeeHan Brightness, und solange die Helligkeitstasten nicht erkannt werden, einen Eintrag, der zu den Bedienungshilfen-Einstellungen führt.",
+    "Sucht auf GitHub nach neuen Versionen, sagt dir einmal per Mitteilung Bescheid und aktualisiert mit einem Klick, mit einem Fortschrittsfenster und einer Taste „Neu öffnen“.",
+    "Ein Update wird nur installiert, wenn es vom selben Entwickler signiert ist.",
+    "In 12 Sprachen verfügbar.",
+    "Benötigt macOS 13 oder neuer."
+  ],
+  "en": [
+    "Dims the built-in display below its lowest brightness: keep pressing F1 past the lowest step to go darker, and F2 to come back.",
+    "One more F1 press past the darkest step turns the screen off.",
+    "A small indicator on screen shows the level while you dim, and the menu bar icon stays bright on the displays you aren’t using.",
+    "The menu has Launch at login, Keep in Dock and About BeeHan Brightness, and, while the brightness keys can’t be seen, an item that leads to the Accessibility settings.",
+    "Checks GitHub for new versions, tells you once with a notification, and updates in one click, with a progress window and a Reopen button.",
+    "An update installs only if it is signed by the same developer.",
+    "Available in 12 languages.",
+    "Needs macOS 13 or later."
+  ],
+  "es": [
+    "Atenúa la pantalla integrada por debajo de su brillo mínimo: sigue pulsando F1 más allá del último nivel para oscurecerla más, y F2 para volver.",
+    "Una pulsación más de F1 tras el nivel más oscuro apaga la pantalla.",
+    "Un pequeño indicador en pantalla muestra el nivel mientras atenúas, y el icono de la barra de menús se mantiene brillante en las pantallas que no usas.",
+    "El menú tiene Abrir al iniciar sesión, Mantener en el Dock y Acerca de BeeHan Brightness, y, mientras no se ven las teclas de brillo, un elemento que lleva a los ajustes de Accesibilidad.",
+    "Busca versiones nuevas en GitHub, te avisa una vez con una notificación y actualiza con un clic, con una ventana de progreso y un botón Volver a abrir.",
+    "Una actualización solo se instala si está firmada por el mismo desarrollador.",
+    "Disponible en 12 idiomas.",
+    "Requiere macOS 13 o posterior."
+  ],
+  "fr": [
+    "Assombrit l’écran intégré au-delà de sa luminosité minimale : continuez d’appuyer sur F1 après le dernier cran pour l’assombrir davantage, et sur F2 pour revenir.",
+    "Un appui de plus sur F1 après le cran le plus sombre éteint l’écran.",
+    "Un petit indicateur à l’écran montre le niveau pendant que vous assombrissez, et l’icône de la barre des menus reste lumineuse sur les écrans que vous n’utilisez pas.",
+    "Le menu propose Ouvrir à la connexion, Garder dans le Dock et À propos de BeeHan Brightness, et, tant que l’app ne détecte pas les touches de luminosité, un élément qui mène aux réglages d’Accessibilité.",
+    "Cherche les nouvelles versions sur GitHub, vous prévient une fois par une notification et se met à jour en un clic, avec une fenêtre de progression et un bouton Rouvrir.",
+    "Une mise à jour ne s’installe que si elle est signée par le même développeur.",
+    "Disponible en 12 langues.",
+    "Nécessite macOS 13 ou version ultérieure."
+  ],
+  "it": [
+    "Attenua lo schermo integrato oltre la sua luminosità minima: continua a premere F1 oltre l’ultimo livello per oscurarlo ancora, e F2 per tornare indietro.",
+    "Un’altra pressione di F1 dopo il livello più scuro spegne lo schermo.",
+    "Un piccolo indicatore sullo schermo mostra il livello mentre attenui, e l’icona nella barra dei menu resta luminosa sugli schermi che non usi.",
+    "Il menu offre Apri all’accesso, Mantieni nel Dock e Informazioni su BeeHan Brightness, e, finché l’app non rileva i tasti della luminosità, una voce che porta alle impostazioni di Accessibilità.",
+    "Cerca nuove versioni su GitHub, ti avvisa una volta con una notifica e si aggiorna con un clic, con una finestra di avanzamento e un pulsante Riapri.",
+    "Un aggiornamento si installa solo se è firmato dallo stesso sviluppatore.",
+    "Disponibile in 12 lingue.",
+    "Richiede macOS 13 o successivo."
+  ],
+  "ja": [
+    "内蔵ディスプレイを最低の明るさよりさらに暗くします。最も低い段階を過ぎても F1 を押し続けるとさらに暗くなり、F2 で戻せます。",
+    "最も暗い段階でもう一度 F1 を押すと、画面が消灯します。",
+    "調光中は小さなインジケータで画面にレベルが表示され、メニューバーのアイコンは使っていないディスプレイでも明るいままです。",
+    "メニューには「ログイン時に起動」「Dock に残す」「BeeHan Brightness について」があり、明るさキーを検出できない間は「アクセシビリティ」の設定へ進む項目も表示されます。",
+    "GitHub で新しいバージョンを確認し、通知で一度だけお知らせして、ワンクリックでアップデートします。進行状況のウインドウと「開き直す」ボタンもあります。",
+    "アップデートは、同じ開発元の署名がある場合にのみインストールされます。",
+    "12 の言語に対応しています。",
+    "macOS 13 以降が必要です。"
+  ],
+  "ko": [
+    "내장 디스플레이를 최저 밝기보다 더 어둡게 합니다. 가장 낮은 단계를 지나서도 F1을 계속 누르면 더 어두워지고, F2를 누르면 돌아옵니다.",
+    "가장 어두운 단계에서 F1을 한 번 더 누르면 화면이 꺼집니다.",
+    "어둡게 하는 동안 화면에 작은 표시기가 단계를 보여 주고, 메뉴 막대 아이콘은 사용하지 않는 디스플레이에서도 밝게 유지됩니다.",
+    "메뉴에 로그인 시 실행, Dock에 유지, BeeHan Brightness에 관하여가 있고, 밝기 키를 인식하지 못하는 동안에는 손쉬운 사용 설정으로 연결되는 항목도 나타납니다.",
+    "GitHub에서 새 버전을 확인하고, 알림으로 한 번 알려 주며, 진행 창과 다시 열기 버튼과 함께 한 번의 클릭으로 업데이트합니다.",
+    "업데이트는 같은 개발자가 서명한 경우에만 설치됩니다.",
+    "12개 언어로 사용할 수 있습니다.",
+    "macOS 13 이상이 필요합니다."
+  ],
+  "pl": [
+    "Przyciemnia wbudowany ekran poniżej jego najniższej jasności: naciskaj F1 dalej za najniższy poziom, by było ciemniej, i F2, by wrócić.",
+    "Jeszcze jedno naciśnięcie F1 po najciemniejszym poziomie wyłącza ekran.",
+    "Mały wskaźnik na ekranie pokazuje poziom podczas przyciemniania, a ikona na pasku menu pozostaje jasna na ekranach, których nie używasz.",
+    "Menu ma Uruchamiaj przy logowaniu, Zostaw w Docku i O BeeHan Brightness oraz, dopóki aplikacja nie widzi klawiszy jasności, pozycję prowadzącą do ustawień Dostępności.",
+    "Sprawdza na GitHubie nowe wersje, raz daje o nich znać powiadomieniem i uaktualnia jednym kliknięciem, z oknem postępu i przyciskiem Otwórz ponownie.",
+    "Uaktualnienie instaluje się tylko wtedy, gdy jest podpisane przez tego samego dewelopera.",
+    "Dostępna w 12 językach.",
+    "Wymaga macOS 13 lub nowszego."
+  ],
+  "pt": [
+    "Escurece a tela integrada abaixo do brilho mínimo: continue pressionando F1 depois do último nível para escurecer mais, e F2 para voltar.",
+    "Mais um toque em F1 depois do nível mais escuro desliga a tela.",
+    "Um pequeno indicador na tela mostra o nível enquanto você escurece, e o ícone da barra de menus continua brilhante nas telas que você não está usando.",
+    "O menu tem Abrir ao iniciar sessão, Manter no Dock e Sobre o BeeHan Brightness e, enquanto o app não detecta as teclas de brilho, um item que leva às configurações de Acessibilidade.",
+    "Procura versões novas no GitHub, avisa uma vez com uma notificação e atualiza com um clique, com uma janela de progresso e um botão Reabrir.",
+    "Uma atualização só é instalada se for assinada pelo mesmo desenvolvedor.",
+    "Disponível em 12 idiomas.",
+    "Requer macOS 13 ou posterior."
+  ],
+  "ru": [
+    "Затемняет встроенный дисплей ниже минимальной яркости: продолжайте нажимать F1 после самого низкого уровня, чтобы стало темнее, и F2, чтобы вернуться.",
+    "Ещё одно нажатие F1 после самого тёмного уровня выключает экран.",
+    "Небольшой индикатор на экране показывает уровень при затемнении, а значок в строке меню остаётся ярким на дисплеях, которыми вы не пользуетесь.",
+    "В меню есть «Запускать при входе», «Оставить в Dock» и «О программе BeeHan Brightness», а пока приложение не видит клавиши яркости, ещё и пункт, ведущий в настройки универсального доступа.",
+    "Проверяет наличие новых версий на GitHub, один раз сообщает о них уведомлением и обновляется одним щелчком, с окном хода установки и кнопкой «Открыть снова».",
+    "Обновление устанавливается, только если оно подписано тем же разработчиком.",
+    "Доступно на 12 языках.",
+    "Требуется macOS 13 или новее."
+  ],
+  "uk": [
+    "Затемнює вбудований дисплей нижче мінімальної яскравості: продовжуйте натискати F1 після найнижчого рівня, щоб стало темніше, і F2, щоб повернутися.",
+    "Ще одне натискання F1 після найтемнішого рівня вимикає екран.",
+    "Невеликий індикатор на екрані показує рівень під час затемнення, а значок у рядку меню залишається яскравим на дисплеях, якими ви не користуєтеся.",
+    "У меню є «Запускати під час входу», «Залишити в Dock» і «Про BeeHan Brightness», а поки застосунок не бачить клавіші яскравості, ще й пункт, що веде до налаштувань універсального доступу.",
+    "Перевіряє наявність нових версій на GitHub, один раз повідомляє про них сповіщенням і оновлюється одним клацанням, з вікном ходу встановлення та кнопкою «Відкрити знову».",
+    "Оновлення встановлюється, лише якщо його підписано тим самим розробником.",
+    "Доступно 12 мовами.",
+    "Потрібна macOS 13 або новіша."
+  ],
+  "zh": [
+    "可将内置显示器调到比最低亮度更暗：越过最低一档后继续按 F1 会更暗，按 F2 则调回来。",
+    "在最暗一档再按一次 F1，屏幕就会关闭。",
+    "调暗时，屏幕上会出现一个小指示器显示当前档位，菜单栏图标在你没有使用的显示器上保持明亮。",
+    "菜单里有“登录时启动”“保留在 Dock 中”和“关于 BeeHan Brightness”；在检测不到亮度键期间，还有一个通向“辅助功能”设置的项目。",
+    "会在 GitHub 上查找新版本，用通知提醒你一次，并可一键更新，带有进度窗口和“重新打开”按钮。",
+    "只有由同一开发者签名的更新才会安装。",
+    "支持 12 种语言。",
+    "需要 macOS 13 或更高版本。"
+  ]
+}

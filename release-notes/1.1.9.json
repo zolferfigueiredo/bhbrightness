@@ -1,0 +1,52 @@
+{
+  "version": "1.1.9",
+  "date": "2026-10-03",
+  "de": [
+    "Im Dock behalten fragt jetzt nach, bevor das Dock neu gestartet wird.",
+    "BeeHan Brightness lässt sich jetzt mit Homebrew installieren."
+  ],
+  "en": [
+    "Keep in Dock now asks before restarting the Dock.",
+    "BeeHan Brightness can now be installed with Homebrew."
+  ],
+  "es": [
+    "Mantener en el Dock ahora pregunta antes de reiniciar el Dock.",
+    "BeeHan Brightness ahora se puede instalar con Homebrew."
+  ],
+  "fr": [
+    "Garder dans le Dock demande désormais confirmation avant de redémarrer le Dock.",
+    "BeeHan Brightness peut désormais s’installer avec Homebrew."
+  ],
+  "it": [
+    "Mantieni nel Dock ora chiede conferma prima di riavviare il Dock.",
+    "BeeHan Brightness ora si può installare con Homebrew."
+  ],
+  "ja": [
+    "「Dock に残す」は、Dock を再起動する前に確認するようになりました。",
+    "BeeHan Brightness を Homebrew でインストールできるようになりました。"
+  ],
+  "ko": [
+    "Dock에 유지는 이제 Dock을 다시 시작하기 전에 먼저 물어봅니다.",
+    "이제 Homebrew로 BeeHan Brightness를 설치할 수 있습니다."
+  ],
+  "pl": [
+    "Zostaw w Docku pyta teraz o zgodę przed ponownym uruchomieniem Docka.",
+    "BeeHan Brightness można teraz zainstalować przez Homebrew."
+  ],
+  "pt": [
+    "Manter no Dock agora pergunta antes de reiniciar o Dock.",
+    "O BeeHan Brightness agora pode ser instalado com o Homebrew."
+  ],
+  "ru": [
+    "«Оставить в Dock» теперь спрашивает, прежде чем перезапустить Dock.",
+    "BeeHan Brightness теперь можно установить через Homebrew."
+  ],
+  "uk": [
+    "«Залишити в Dock» тепер питає, перш ніж перезапустити Dock.",
+    "BeeHan Brightness тепер можна встановити через Homebrew."
+  ],
+  "zh": [
+    "“保留在 Dock 中”现在会在重启 Dock 之前先询问。",
+    "现在可以用 Homebrew 安装 BeeHan Brightness。"
+  ]
+}

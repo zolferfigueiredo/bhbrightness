@@ -1,0 +1,16 @@
+{
+  "version": "1.3.0",
+  "date": "2026-10-23",
+  "de": ["Hältst du F1 gedrückt, um unter die niedrigste Helligkeit zu gehen, flackert der Bildschirm unter macOS 27 nicht mehr."],
+  "en": ["Holding F1 to go below the lowest brightness no longer flickers on macOS 27."],
+  "es": ["Mantener pulsado F1 para pasar por debajo del brillo mínimo ya no provoca parpadeos en macOS 27."],
+  "fr": ["Maintenir la touche F1 enfoncée pour descendre sous la luminosité minimale ne fait plus scintiller l’écran sous macOS 27."],
+  "it": ["Tenere premuto F1 per scendere sotto la luminosità minima non fa più sfarfallare lo schermo su macOS 27."],
+  "ja": ["macOS 27 で F1 を押し続けて最低の明るさより暗くしても、ちらつかなくなりました。"],
+  "ko": ["macOS 27에서 F1을 길게 눌러 최저 밝기보다 어둡게 해도 더 이상 깜빡이지 않습니다."],
+  "pl": ["Przytrzymanie F1, by zejść poniżej najniższej jasności, nie powoduje już migotania w macOS 27."],
+  "pt": ["Segurar F1 para ir abaixo do brilho mínimo não faz mais a tela piscar no macOS 27."],
+  "ru": ["Если удерживать F1, чтобы уйти ниже минимальной яркости, экран в macOS 27 больше не мерцает."],
+  "uk": ["Якщо утримувати F1, щоб піти нижче мінімальної яскравості, екран у macOS 27 більше не мерехтить."],
+  "zh": ["在 macOS 27 上，按住 F1 调到比最低亮度更暗时，屏幕不再闪烁。"]
+}
