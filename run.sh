@@ -12,7 +12,8 @@ swift build
 rm -f "$APP/Contents/MacOS/$NAME"
 cp "$(swift build --show-bin-path)/$NAME" "$APP/Contents/MacOS/"
 # Same icon as build.sh.
-T=$(mktemp -d)
+mkdir -p .cache
+T=$(mktemp -d "$PWD/.cache/icon.XXXXXX")
 mkdir "$T/AppIcon.iconset"
 sed 's/viewBox="0 0 48 48"/viewBox="-6 -6 60 60"/' icon.svg > "$T/icon.svg"
 sips -s format png -z 1024 1024 "$T/icon.svg" --out "$T/AppIcon.iconset/icon_512x512@2x.png" >/dev/null
