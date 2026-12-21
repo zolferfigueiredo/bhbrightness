@@ -1,0 +1,16 @@
+{
+  "version": "1.2.2",
+  "date": "2026-10-22",
+  "de": ["Die Symbole im Menü werden unter macOS 27 wieder angezeigt."],
+  "en": ["Menu icons show again on macOS 27."],
+  "es": ["Los iconos del menú vuelven a mostrarse en macOS 27."],
+  "fr": ["Les icônes du menu s’affichent de nouveau sous macOS 27."],
+  "it": ["Le icone del menu tornano a comparire su macOS 27."],
+  "ja": ["macOS 27 でメニューのアイコンが再び表示されるようになりました。"],
+  "ko": ["macOS 27에서 메뉴 아이콘이 다시 표시됩니다."],
+  "pl": ["Ikony w menu znów pojawiają się w macOS 27."],
+  "pt": ["Os ícones do menu voltam a aparecer no macOS 27."],
+  "ru": ["Значки в меню снова отображаются в macOS 27."],
+  "uk": ["Значки в меню знову відображаються в macOS 27."],
+  "zh": ["菜单图标在 macOS 27 上重新显示。"]
+}

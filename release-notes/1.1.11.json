@@ -1,0 +1,16 @@
+{
+  "version": "1.1.11",
+  "date": "2026-10-04",
+  "de": ["Updates werden jetzt über die GitHub-Releases gesucht und geladen."],
+  "en": ["Updates are now checked and downloaded from GitHub releases."],
+  "es": ["Las actualizaciones ahora se buscan y se descargan desde las versiones publicadas en GitHub."],
+  "fr": ["Les mises à jour sont désormais recherchées et téléchargées depuis les versions publiées sur GitHub."],
+  "it": ["Gli aggiornamenti ora si cercano e si scaricano dalle versioni pubblicate su GitHub."],
+  "ja": ["アップデートは GitHub のリリースから確認してダウンロードするようになりました。"],
+  "ko": ["이제 업데이트를 GitHub 릴리스에서 확인하고 내려받습니다."],
+  "pl": ["Uaktualnienia są teraz sprawdzane i pobierane z wydań na GitHubie."],
+  "pt": ["As atualizações agora são verificadas e baixadas das versões publicadas no GitHub."],
+  "ru": ["Обновления теперь проверяются и скачиваются из релизов на GitHub."],
+  "uk": ["Оновлення тепер перевіряються й завантажуються з релізів на GitHub."],
+  "zh": ["现在会从 GitHub 发布版本检查并下载更新。"]
+}

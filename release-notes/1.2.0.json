@@ -1,0 +1,16 @@
+{
+  "version": "1.2.0",
+  "date": "2026-10-16",
+  "de": ["Ein neues Über-Fenster: oben das Symbol, darunter eine Taste zum Suchen nach Updates und eine, um dem Autor einen Kaffee zu spendieren."],
+  "en": ["A new About window: the icon on top, then a button to check for updates and one to buy the author a coffee."],
+  "es": ["Una nueva ventana Acerca de: el icono arriba y debajo un botón para buscar actualizaciones y otro para invitar al autor a un café."],
+  "fr": ["Une nouvelle fenêtre À propos : l’icône en haut, puis un bouton pour chercher les mises à jour et un autre pour offrir un café à l’auteur."],
+  "it": ["Una nuova finestra Informazioni: l’icona in alto, poi un pulsante per cercare aggiornamenti e uno per offrire un caffè all’autore."],
+  "ja": ["新しい「について」ウインドウになりました。アイコンが上に表示され、その下にアップデートを確認するボタンと、作者にコーヒーをごちそうするボタンが並びます。"],
+  "ko": ["새로운 정보 창이 생겼습니다. 아이콘이 맨 위에 있고, 그 아래에 업데이트 확인 버튼과 작성자에게 커피를 사 주는 버튼이 있습니다."],
+  "pl": ["Nowe okno informacji o aplikacji: ikona na górze, pod nią przycisk sprawdzania uaktualnień i przycisk do postawienia autorowi kawy."],
+  "pt": ["Uma nova janela Sobre: o ícone no alto e, abaixo, um botão para buscar atualizações e outro para pagar um café ao autor."],
+  "ru": ["Новое окно «О программе»: значок сверху, под ним кнопка проверки обновлений и кнопка, чтобы угостить автора кофе."],
+  "uk": ["Нове вікно «Про програму»: значок угорі, під ним кнопка перевірки оновлень і кнопка, щоб пригостити автора кавою."],
+  "zh": ["全新的“关于”窗口：图标在最上方，下面是检查更新的按钮和请作者喝咖啡的按钮。"]
+}

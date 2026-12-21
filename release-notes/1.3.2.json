@@ -1,0 +1,52 @@
+{
+  "version": "1.3.2",
+  "date": "2026-11-20",
+  "de": [
+    "Das Download-Fenster hat jetzt das übliche Aussehen, mit jedem Namen auf einem hellen Feld.",
+    "Eine Beta-Version kann nach neueren Betas suchen, mit einem Schalter in „Über“."
+  ],
+  "en": [
+    "The download window now has the standard look, with each name on a light box.",
+    "A beta version can look for newer betas, with a switch in About."
+  ],
+  "es": [
+    "La ventana de la descarga tiene ahora el aspecto estándar, con cada nombre sobre una caja clara.",
+    "Una versión beta puede buscar betas más nuevas, con un interruptor en Acerca de."
+  ],
+  "fr": [
+    "La fenêtre du téléchargement a désormais l’aspect habituel, chaque nom sur un fond clair.",
+    "Une version bêta peut chercher des bêtas plus récentes, grâce à un interrupteur dans À propos."
+  ],
+  "it": [
+    "La finestra del download ha ora l’aspetto standard, con ogni nome su un riquadro chiaro.",
+    "Una versione beta può cercare beta più recenti, con un interruttore in Informazioni."
+  ],
+  "ja": [
+    "ダウンロードのウインドウが標準的な見た目になり、各名前が明るい枠の上に表示されます。",
+    "ベータ版は、「について」のスイッチでさらに新しいベータ版を探せるようになりました。"
+  ],
+  "ko": [
+    "다운로드 창이 표준 모양이 되었고, 각 이름이 밝은 상자 위에 표시됩니다.",
+    "베타 버전은 정보 창의 스위치로 더 새로운 베타를 찾을 수 있습니다."
+  ],
+  "pl": [
+    "Okno pobranego pliku ma teraz standardowy wygląd, a każda nazwa jest na jasnym polu.",
+    "Wersja beta może szukać nowszych bet, za pomocą przełącznika w oknie informacji o aplikacji."
+  ],
+  "pt": [
+    "A janela do download agora tem o visual padrão, com cada nome sobre uma caixa clara.",
+    "Uma versão beta pode procurar betas mais novas, com uma chave em Sobre."
+  ],
+  "ru": [
+    "Окно загрузки получило стандартный вид: каждое название на светлой плашке.",
+    "Бета-версия может искать более новые беты с помощью переключателя в «О программе»."
+  ],
+  "uk": [
+    "Вікно завантаження має стандартний вигляд: кожна назва на світлій плашці.",
+    "Бета-версія може шукати новіші бети за допомогою перемикача в «Про програму»."
+  ],
+  "zh": [
+    "下载窗口现在是标准外观，每个名称都放在浅色底框上。",
+    "测试版可以通过“关于”中的开关查找更新的测试版。"
+  ]
+}
