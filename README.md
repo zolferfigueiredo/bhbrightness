@@ -72,7 +72,7 @@ You need:
 - The BeeHan HUD is drawn to the measurements of macOS's classic brightness square, so sub-zero dimming still looks like part of the system.
 - Only the built-in display is touched. External monitors are left alone.
 - The backlight is set through the private DisplayServices framework, so a future macOS update could break it.
-- **Check for updates…** asks GitHub for the newest release and sends nothing about you, and an update downloads from that release. An update installs only if it's signed by the same developer, and only into the copy in Applications. While it installs, a window shows each step under a loading bar; **Reopen** then starts the new version. When an automatic check finds a new version, a notification says so once; clicking it offers Update Now.
+- **Check for updates…** asks GitHub for the newest release and sends nothing about you, and an update downloads from that release. An update installs only if it's signed by the same developer, and only into the copy in Applications. While it installs, a window shows each step under a loading bar; **Reopen** then starts the new version. When an automatic check finds a new version, a notification says so once; clicking it offers Update Now. Before you choose, the question lists what's new in each version since yours, in the app's language.
 
 ## Sub-zero dimming
 
@@ -111,7 +111,9 @@ To try a change, run `./run.sh`. It quits any running BeeHan, builds the app int
 
 `./run.sh -testNotifications YES` also shows the update notification, offering the next version, to check how it reads. The installed app does the same with `open -a "BeeHan Brightness" --args -testNotifications YES` once quit.
 
-`./release.sh` makes the notarized DMG for sharing, using the version set in `build.sh`, and publishes it as a GitHub release of the current commit, which must be pushed. `./release.sh --url` also makes the permanent url.zolfer.com download link.
+Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of the 12 languages, the same lines saying what changed. Write it in the pull request that raises the version.
+
+`./release.sh` makes the notarized DMG for sharing, using the version set in `build.sh`, and publishes it as a GitHub release of the current commit, which must be pushed. The release's text is the English notes, and its `latest.json` carries the notes of the newest 20 versions (betas only in a beta), which the app shows before it updates. `./release.sh --url` also makes the permanent url.zolfer.com download link.
 
 Every push to `main` whose version isn't released yet is released by `.github/workflows/release.yml`. GitHub's Mac runs `./release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./release.sh sign`, so the key never leaves its keychain. A pull request that changes the release files runs only the build half. The runner, set up once on that Mac:
 
@@ -122,7 +124,7 @@ Every push to `main` whose version isn't released yet is released by `.github/wo
 
 While that Mac is off or logged out, the sign job waits; Re-run failed jobs retries it with the same build.
 
-A Swift package: the app is in `Sources/BeeHanBrightness`, one file per part (`Dimming`, `Display`, `KeyTap`, `HUD`, `Menu`, `Language`, `Updates`, `Dock`, `About`), the text of each language is in `Strings`, and the tests are in `Tests`. CI builds and tests every pull request on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, and fails a pull request that changes the app without raising `VERSION` in `build.sh`.
+A Swift package: the app is in `Sources/BeeHanBrightness`, one file per part (`Dimming`, `Display`, `KeyTap`, `HUD`, `Menu`, `Language`, `Updates`, `Dock`, `About`), the text of each language is in `Strings`, and the tests are in `Tests`. CI builds and tests every pull request on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, fails a pull request that changes the app without raising `VERSION` in `build.sh`, and fails one whose version has no release notes.
 
 <details>
 <summary><b>Tuning</b></summary>
