@@ -35,8 +35,9 @@ NOTES="release-notes/$VERSION.json"
 if [ "$MODE" != sign ]; then
 rm -rf dist
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" dist/AppIcon.iconset
-# A clean build in /tmp, gone when this script ends.
-WORK=$(mktemp -d /tmp/beehan.XXXXXX)
+# A clean build under .cache/, gone when this script ends.
+mkdir -p .cache
+WORK=$(mktemp -d "$PWD/.cache/release.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
 swift test --scratch-path "$WORK"
 # One universal binary for Apple silicon and Intel.

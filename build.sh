@@ -13,7 +13,8 @@ if pkill -x "$NAME"; then sleep 1; fi
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$(swift build -c release --show-bin-path)/$NAME" "$APP/Contents/MacOS/"
 # Same icon as release.sh; the About window shows it.
-T=$(mktemp -d)
+mkdir -p .cache
+T=$(mktemp -d "$PWD/.cache/icon.XXXXXX")
 mkdir "$T/AppIcon.iconset"
 sed 's/viewBox="0 0 48 48"/viewBox="-6 -6 60 60"/' icon.svg > "$T/icon.svg"
 sips -s format png -z 1024 1024 "$T/icon.svg" --out "$T/AppIcon.iconset/icon_512x512@2x.png" >/dev/null
@@ -37,7 +38,7 @@ EOF
 codesign --force --sign "Apple Development" "$APP"
 
 # -dev: developer-signed and not notarized, and kept apart from release.sh's DMG.
-STAGE=$(mktemp -d)
+STAGE=$(mktemp -d "$PWD/.cache/dmg.XXXXXX")
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
 mkdir -p dist
