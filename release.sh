@@ -2,7 +2,7 @@
 # Set VERSION in build.sh and write release-notes/<version>.json first. Builds dist/BeeHanBrightness-<version>.dmg, signs and notarizes it with Developer ID,
 # then publishes it as a GitHub release of the current commit, which must be pushed.
 # .github/workflows/release.yml runs it in two halves on every push to main, and to a beta branch (<feature>-beta):
-#   ./release.sh build  the tests and the unsigned dist/dmg/BeeHan Brightness.app, on GitHub's Mac
+#   ./release.sh build  the tests and the unsigned dist/dmg/BeeHan Brightness.app, in a virtual Mac on z's Mac
 #   ./release.sh sign   Developer ID, the DMG, notarization and the release, on the self-hosted runner on z's Mac
 # With neither it does both, by hand. Both stop early when this version is already released.
 # One-time setup: xcrun notarytool store-credentials beehan --key <AuthKey.p8> --key-id <id> --issuer <issuer-id>
@@ -66,8 +66,10 @@ cat > "$APP/Contents/Info.plist" <<EOF
   <key>LSUIElement</key><true/>
 </dict></plist>
 EOF
+# Compiled, not run with swift: in a fresh virtual Mac, swift can end without an error and without drawing anything.
+draw() { swiftc -module-cache-path "$WORK/modules" -o "$WORK/$1" "Icon/$1.swift" && "$WORK/$1" "$2"; }
 # The DMG window's background lives inside the app, so the DMG shows nothing but the app and Applications.
-swift Icon/make-dmg-background.swift "$WORK/bg"
+draw make-dmg-background "$WORK/bg"
 tiffutil -cathidpicheck "$WORK/bg/background.png" "$WORK/bg/background@2x.png" -out "$APP/Contents/Resources/dmg-background.tiff"
 fi
 
