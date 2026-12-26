@@ -1,5 +1,5 @@
 // DMG window background, as the DMG has always looked: black, the icon's figure faint on the right, and a white arrow
-// from the app (left) to the Applications link (right), as in the other apps. Positions must match dmg/layout.sh.
+// from the app (left) to the Applications link (right), as in the other apps. Positions must match scripts/dmg-layout.sh.
 // release.sh runs this from the repo root: swift Icon/make-dmg-background.swift <output folder>
 import AppKit
 import CoreText
@@ -14,7 +14,7 @@ func rgb(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat, _ a: CGFloat = 1) -> CGColor 
 }
 
 // icon.svg without its plate: only the figure.
-let svg = try String(contentsOfFile: "icon.svg", encoding: .utf8)
+let svg = try String(contentsOfFile: "Icon/icon.svg", encoding: .utf8)
     .replacingOccurrences(of: "<rect[^>]*>", with: "", options: .regularExpression)
 let figure = NSImage(data: Data(svg.utf8))!
 
