@@ -1,6 +1,12 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+# core.hooksPath is local config and does not survive a clone, so point it at the versioned
+# hooks (.githooks/pre-commit blocks commits to main) the first time anyone runs this.
+if [ -d .git ] && [ -d .githooks ] && [ "$(git config --get core.hooksPath || true)" != ".githooks" ]; then
+    git config core.hooksPath .githooks
+    echo "Enabled the repository git hooks."
+fi
 NAME=BeeHanBrightness
 APPNAME="BeeHan Brightness"  # the app as you see it; NAME stays the program inside it and the DMG file
 WORK="$PWD/.cache/run"
