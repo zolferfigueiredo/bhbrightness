@@ -1,10 +1,10 @@
 #!/bin/bash
-# Makes dmg/layout.DS_Store, the DMG window's layout that release.sh copies into every DMG: Finder lays out a test
-# DMG of dist/dmg and saves it. Run it after ./release.sh build when the background or the icon spots change; it opens
+# Makes dmg/layout.DS_Store, the DMG window's layout that build.sh copies into every DMG: Finder lays out a test
+# DMG of dist/dmg and saves it. Run it after ./build.sh app when the background or the icon spots change; it opens
 # a Finder window for a moment. Icon positions must match Icon/make-dmg-background.swift.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-[ -d "dist/dmg/BeeHan Brightness.app" ] || { echo "dist/dmg/BeeHan Brightness.app is missing: run ./release.sh build first." >&2; exit 1; }
+[ -d "dist/dmg/BeeHan Brightness.app" ] || { echo "dist/dmg/BeeHan Brightness.app is missing: run ./build.sh app first." >&2; exit 1; }
 # Finder finds the volume by name, so every mounted one ("BeeHan Brightness 1"...) is ejected first.
 mount | { grep -i " on /Volumes/BeeHan Brightness" || true; } | sed 's|^.* on \(/Volumes/[^(]*\) (.*|\1|' |
     while IFS= read -r volume; do hdiutil detach -quiet -force "$volume"; done

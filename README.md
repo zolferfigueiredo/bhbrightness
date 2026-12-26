@@ -102,12 +102,14 @@ macOS stops at its lowest brightness step, the first segment of its brightness i
 ## Build from source
 
 ```sh
-./build.sh
+./install.sh
 ```
 
-It runs the tests, builds the app, signs it, installs it to `/Applications/BeeHan Brightness.app` and launches it. It also packs the app into `dist/BeeHanBrightness-<version>-dev.dmg`, which is developer-signed and not notarized, so it's for this Mac only. It needs Xcode 16 or later (Swift 6) and an Apple Development certificate, which also keeps the Accessibility permission across rebuilds.
+It builds the app with `build.sh`, installs it to `/Applications/BeeHan Brightness.app` and launches it. It needs Xcode 16 or later (Swift 6) and a Developer ID or Apple Development certificate, which also keeps the Accessibility permission across rebuilds.
 
-To try a change, run `./run.sh`. It quits any running BeeHan, builds the app into `.build/` without installing or signing it, and runs it in the foreground. It starts the program inside the app directly rather than through `open`, so the Accessibility permission belongs to your terminal app; grant it there.
+`./build.sh` alone installs and quits nothing. It runs the tests, builds the universal app and writes `dist/BeeHanBrightness-<version>.dmg`, which is not notarized, so it's for this Mac only. It signs with the certificate in `SIGN_ID`, or ad hoc without one. `./build.sh app` stops at the unsigned app in `dist/dmg/`, and `./build.sh dmg` signs that app and makes the DMG.
+
+To try a change, run `./run.sh`. It builds a debug copy under `.cache/run/` without installing or signing it, quits any running BeeHan and runs the new copy in the foreground. It starts the program inside the app directly rather than through `open`, so the Accessibility permission belongs to your terminal app; grant it there.
 
 `./run.sh -testNotifications YES` also shows the update notification, offering the next version, to check how it reads. The installed app does the same with `open -a "BeeHan Brightness" --args -testNotifications YES` once quit.
 
@@ -134,7 +136,7 @@ Two values in [Dimming.swift](Sources/BeeHanBrightness/Dimming.swift) control th
 - `dot` is the backlight level held during sub-zero dimming (macOS's lowest step, `1/16`).
 - `dims` is the darkening per sub-zero step, `0.9^n` for 16 steps. Change the base or the count to go deeper or finer.
 
-Run `./build.sh` again after editing.
+Run `./install.sh` again after editing.
 
 </details>
 
