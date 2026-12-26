@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon.svg" width="128" height="128" alt="BeeHan Brightness icon">
+  <img src="Icon/icon.svg" width="128" height="128" alt="BeeHan Brightness icon">
 </p>
 
 <h1 align="center">BeeHan Brightness</h1>
@@ -102,12 +102,12 @@ macOS stops at its lowest brightness step, the first segment of its brightness i
 ## Build from source
 
 ```sh
-./install.sh
+./scripts/install.sh
 ```
 
-It builds the app with `build.sh`, installs it to `/Applications/BeeHan Brightness.app` and launches it. It needs Xcode 16 or later (Swift 6) and a Developer ID or Apple Development certificate, which also keeps the Accessibility permission across rebuilds.
+It builds the app with `scripts/build.sh`, installs it to `/Applications/BeeHan Brightness.app` and launches it. It needs Xcode 16 or later (Swift 6) and a Developer ID or Apple Development certificate, which also keeps the Accessibility permission across rebuilds.
 
-`./build.sh` alone installs and quits nothing. It runs the tests, builds the universal app and writes `dist/BeeHanBrightness-<version>.dmg`, which is not notarized, so it's for this Mac only. It signs with the certificate in `SIGN_ID`, or ad hoc without one. `./build.sh app` stops at the unsigned app in `dist/dmg/`, and `./build.sh dmg` signs that app and makes the DMG.
+`./scripts/build.sh` alone installs and quits nothing. It runs the tests, builds the universal app and writes `dist/BeeHanBrightness-<version>.dmg`, which is not notarized, so it's for this Mac only. It signs with the certificate in `SIGN_ID`, or ad hoc without one. `./scripts/build.sh app` stops at the unsigned app in `dist/dmg/`, and `./scripts/build.sh dmg` signs that app and makes the DMG.
 
 To try a change, run `./run.sh`. It builds a debug copy under `.cache/run/` without installing or signing it, quits any running BeeHan and runs the new copy in the foreground. It starts the program inside the app directly rather than through `open`, so the Accessibility permission belongs to your terminal app; grant it there.
 
@@ -115,9 +115,9 @@ To try a change, run `./run.sh`. It builds a debug copy under `.cache/run/` with
 
 Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of the 12 languages, the same lines saying what changed. Write it in the pull request that raises the version.
 
-`./release.sh` makes the notarized DMG for sharing, using the version set in `build.sh`, and publishes it as a GitHub release of the current commit, which must be pushed. The release's text is the English notes, and its `latest.json` carries the notes of every version (betas only in a beta), which the app shows before it updates. `./release.sh --url` also makes the permanent url.zolfer.com download link.
+`./scripts/release.sh` makes the notarized DMG for sharing, using the version in `Info.plist`, and publishes it as a GitHub release of the current commit, which must be pushed. The release's text is the English notes, and its `latest.json` carries the notes of every version (betas only in a beta), which the app shows before it updates. `./scripts/release.sh --url` also makes the permanent url.zolfer.com download link.
 
-Every push to `main` whose version isn't released yet is released by `.github/workflows/release.yml`. A throwaway virtual Mac on z's Mac runs `./release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./release.sh sign`, so the key never leaves its keychain. A pull request that changes the release files runs only the build half. The runner, set up once on that Mac:
+Every push to `main` whose version isn't released yet is released by `.github/workflows/release.yml`. A throwaway virtual Mac on z's Mac runs `./scripts/release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./scripts/release.sh sign`, so the key never leaves its keychain. A pull request that changes the release files runs only the build half. The runner, set up once on that Mac:
 
 1. On GitHub, open Settings > Actions > Runners > New self-hosted runner (macOS, ARM64), and download it into `~/www/actions-runner/bhbrightness` as that page shows.
 2. From a terminal where `gh` and Homebrew are on the PATH (the runner keeps that PATH), run `./config.sh --url https://github.com/zolferfigueiredo/bhbrightness --token <the token on that page> --labels release --name bhbrightness-mac --unattended`, then `./svc.sh install`. Then run `plutil -remove SessionCreate ~/Library/LaunchAgents/actions.runner.zolferfigueiredo-bhbrightness.bhbrightness-mac.plist` and `./svc.sh stop && ./svc.sh start`: with its own session, the runner can't use the login keychain, and `codesign` fails with errSecInternalComponent. The runner then starts at login, and `~/www/actions-runner/run.sh` starts every runner in that folder.
@@ -126,7 +126,7 @@ Every push to `main` whose version isn't released yet is released by `.github/wo
 
 While that Mac is off or logged out, the sign job waits; Re-run failed jobs retries it with the same build.
 
-A Swift package: the app is in `Sources/BeeHanBrightness`, one file per part (`Dimming`, `Display`, `KeyTap`, `HUD`, `Menu`, `Language`, `Updates`, `Dock`, `About`), the text of each language is in `Strings`, and the tests are in `Tests`. CI builds and tests every pull request on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, fails a pull request that changes the app without raising `VERSION` in `build.sh`, and fails one whose version has no release notes.
+A Swift package: the app is in `Sources/BeeHanBrightness`, one file per part (`Dimming`, `Display`, `KeyTap`, `HUD`, `Menu`, `Updates`, `Dock`, `About`), the languages are in `Strings`, and the tests are in `Tests`. CI builds and tests every pull request on macOS, counting any compiler warning as an error. It also runs shellcheck on the scripts, fails a pull request that changes the app without raising its version in `Info.plist`, and fails one whose version has no release notes.
 
 <details>
 <summary><b>Tuning</b></summary>
@@ -136,7 +136,7 @@ Two values in [Dimming.swift](Sources/BeeHanBrightness/Dimming.swift) control th
 - `dot` is the backlight level held during sub-zero dimming (macOS's lowest step, `1/16`).
 - `dims` is the darkening per sub-zero step, `0.9^n` for 16 steps. Change the base or the count to go deeper or finer.
 
-Run `./install.sh` again after editing.
+Run `./scripts/install.sh` again after editing.
 
 </details>
 
