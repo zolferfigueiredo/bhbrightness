@@ -115,7 +115,7 @@ To try a change, run `./run.sh`. It builds a debug copy under `.cache/run/` with
 
 Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of the 12 languages, the same lines saying what changed. Write it in the pull request that raises the version.
 
-`./scripts/release.sh` makes the notarized DMG for sharing, using the version in `Info.plist`, and publishes it as a GitHub release of the current commit, which must be pushed. The release's text is the English notes, and its `latest.json` carries the notes of every version (betas only in a beta), which the app shows before it updates. `./scripts/release.sh --url` also makes the permanent url.zolfer.com download link.
+`./scripts/release.sh` makes the notarized DMG for sharing, using the version in `Info.plist`, and publishes it as a GitHub release of the current commit, which must be pushed. The release's text is the English notes, and its `latest.json` carries the notes of every version (betas only in a beta), which the app shows before it updates.
 
 Raising the version is the release: a push to `main` that changes `Info.plist` is released by `.github/workflows/release.yml`, and no other merge starts it. `dev` works the same way for betas, which become pre-releases: both change only through a pull request. A throwaway virtual Mac on z's Mac runs `./scripts/release.sh build`, then a self-hosted runner on the Mac that holds the Developer ID key runs `./scripts/release.sh sign`, so the key never leaves its keychain. No pull request starts it. The runner, set up once on that Mac:
 
