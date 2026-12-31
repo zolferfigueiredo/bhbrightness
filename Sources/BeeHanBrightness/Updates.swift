@@ -14,6 +14,13 @@ func isNewer(_ remote: String, than local: String) -> Bool {
     default: return false
     }
 }
+// A beta turns About's "Check for beta releases" on, unless it was already set. Nothing removes the setting, so every later
+// version, releases too, keeps the switch as it was left.
+func rememberBeta(_ version: String, in defaults: UserDefaults) {
+    if isBeta(version) && defaults.object(forKey: "checkBetas") == nil { defaults.set(true, forKey: "checkBetas") }
+}
+// Without the setting, so for who never ran a beta, no.
+func checksBetas(_ defaults: UserDefaults) -> Bool { defaults.bool(forKey: "checkBetas") }
 // The newest version in GitHub's list of releases, its betas among them: tag v1.4.0-widgets-beta.3 is 1.4.0-widgets-beta.3.
 func newestVersion(inReleases data: Data) -> String? {
     guard let list = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return nil }
@@ -68,15 +75,11 @@ func updateCheckIsDue(last: Date?, every: TimeInterval, now: Date) -> Bool {
             ?? releases.appending(path: "download/v\(version)/BeeHanBrightness-\(version).dmg")
     }
 
-    // A beta looks for newer betas too, unless About's "Check for beta releases" is off. A release never does.
-    var checksBetas: Bool {
-        isBeta(appVersion) && (defaults.object(forKey: "checkBetas") as? Bool ?? true)
-    }
     // The version in the newest release's latest.json, and that file for its notes, or nil when it can't be reached. Drafts
-    // and pre-releases never count as latest, so a beta that looks for betas reads the list of releases instead, to find the
-    // next beta as well as the release, then that release's own latest.json, whose notes include the betas'.
+    // and pre-releases never count as latest, so with betas on it reads the list of releases instead, to find the
+    // next beta as well as the release, then that release's own latest.json (a beta's notes include the betas').
     func latestRelease() async -> (version: String, json: Data?)? {
-        if checksBetas && testSite == nil {
+        if checksBetas(defaults) && testSite == nil {
             guard let list = await fetch(URL(string: "https://api.github.com/repos/zolferfigueiredo/bhbrightness/releases")!),
                 let version = newestVersion(inReleases: list)
             else { return nil }
