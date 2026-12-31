@@ -42,9 +42,9 @@
         let liked = NSTextField(labelWithString: tr("liked"))
         let coffee = NSButton(title: tr("coffee"), target: app, action: #selector(NSApplication.openCoffee))
         var views: [NSView] = [logo, name, by, version]
-        // Only a beta has the switch; it is on until turned off.
+        // Only a beta stores the setting, and nothing removes it (rememberBeta).
         var betas: NSStackView?
-        if isBeta(number) {
+        if isBeta(number) || defaults.object(forKey: "checkBetas") != nil {
             let toggle = NSSwitch()
             toggle.controlSize = .mini
             toggle.state = (defaults.object(forKey: "checkBetas") as? Bool ?? true) ? .on : .off
