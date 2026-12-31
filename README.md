@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/beehan-menu.png" width="392" alt="The BeeHan Brightness menu, with the Language list open">
+  <img src="docs/screenshots/beehan-menu.png" width="574" alt="The BeeHan Brightness menu, with Settings and its Language list open">
 </p>
 <p align="center"><a href="#screenshots"><b>More screenshots</b></a></p>
 
@@ -55,7 +55,7 @@ You need:
 - **Feels like macOS.** Its indicator is drawn to the measurements of macOS's own brightness square, with a ninja for the sun.
 - **Your keys, as they were.** Above the lowest step, F1 and F2 work exactly as usual. With Shift, Control, Option or Command they're left to macOS.
 - **Comes back by itself.** macOS undoes the dimming after sleep and display changes, and BeeHan puts it back within a second. Quitting restores the normal screen.
-- **Speaks 12 languages.** Deutsch, English, Español, Français, Italiano, Polski, Português, Русский, Українська, 中文, 日本語 and 한국어. It starts in your Mac's language, and **Language** in the menu changes it.
+- **Speaks 12 languages.** Deutsch, English, Español, Français, Italiano, Polski, Português, Русский, Українська, 中文, 日本語 and 한국어. It starts in your Mac's language, and **Settings**, **Language** in the menu changes it.
 - **Native and tiny.** A small Swift app with no Dock icon. It can launch at login and installs updates in one click.
 
 ## Screenshots
@@ -73,6 +73,7 @@ You need:
 - Only the built-in display is touched. External monitors are left alone.
 - The backlight is set through the private DisplayServices framework, so a future macOS update could break it.
 - **Check for updates…** asks GitHub for the newest release and sends nothing about you, and an update downloads from that release. An update installs only if it's signed by the same developer, and only into the copy in Applications. While it installs, a window shows each step under a loading bar; **Reopen** then starts the new version. When an automatic check finds a new version, a notification says so once; clicking it offers Update Now. Before you choose, the question lists what's new in each version since yours, in the app's language.
+- It counts the copies in use: a random ID made for this copy, that it was installed, updated or used that week, BeeHan Brightness's version, the macOS version and the chip type go to `stats.zolfer.com`: when it's first opened, when it's updated and otherwise once a week. No name, key press or brightness is sent, your IP address isn't stored with it, and the data is deleted after 2 years. **Settings**, **Usage data**, **Off** in the menu stops it, which also deletes the ID.
 
 ## Sub-zero dimming
 
@@ -91,7 +92,7 @@ macOS stops at its lowest brightness step, the first segment of its brightness i
 <summary><b>Every menu item</b></summary>
 
 - **Allow Accessibility access…**, until it's allowed: opens Privacy & Security > Accessibility.
-- **Language**: the 12 languages, each named in itself.
+- **Settings**: **Language**, with the 12 languages, each named in itself, and **Usage data**, **On** (default) or **Off**.
 - **Launch at login** (from the Applications folder) and **Keep in Dock**.
 - **About BeeHan Brightness**: the version and the website.
 - **Check for updates…**, and **Check automatically** daily, weekly (default) or never.

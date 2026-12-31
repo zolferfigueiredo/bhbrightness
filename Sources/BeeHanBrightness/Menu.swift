@@ -28,9 +28,13 @@
         "access", #selector(NSApplication.openAccessibilitySettings),
         symbol: "exclamationmark.triangle")
     let accessLine = NSMenuItem.separator()
+    let settingsItem = menuItem("settings", nil, symbol: "gearshape")
+    let settings = NSMenu()
     // The globe is the website's language picker.
     let languageItem = menuItem("language", nil, symbol: "globe")
     let languages = NSMenu()
+    let usageItem = menuItem("usage_data", nil, symbol: "chart.bar")
+    let usage = NSMenu()
     let loginItem = menuItem("login", #selector(NSApplication.toggleLogin))
     let dockItem = menuItem("dock", #selector(NSApplication.toggleDock))
     let checkItem = menuItem("check", #selector(NSApplication.checkNow), symbol: "arrow.down.circle")
@@ -46,6 +50,14 @@
             languages.addItem(choice)
         }
         languageItem.submenu = languages
+        for (on, title) in [(1, "on"), (0, "off")] {
+            let choice = menuItem(title, #selector(NSApplication.pickUsageData))
+            choice.tag = on
+            usage.addItem(choice)
+        }
+        usageItem.submenu = usage
+        for mi in [languageItem, usageItem] { settings.addItem(mi) }
+        settingsItem.submenu = settings
         for (seconds, title) in [(86400, "daily"), (604800, "weekly"), (0, "never")] {
             let choice = menuItem(title, #selector(NSApplication.pickUpdateEvery))
             choice.tag = seconds
@@ -54,7 +66,7 @@
         autoItem.submenu = every
         autoItem.image = NSImage(size: NSSize(width: 16, height: 16))  // lines the title up with the icon rows
         for mi in [
-            accessItem, accessLine, languageItem, .separator(), loginItem, dockItem, .separator(),
+            accessItem, accessLine, settingsItem, .separator(), loginItem, dockItem, .separator(),
             menuItem("about", #selector(NSApplication.showAbout), symbol: "info.circle"), .separator(),
             checkItem, autoItem, .separator(),
             menuItem("quit", #selector(NSApplication.terminate(_:)), key: "q", symbol: "xmark.square"),
@@ -66,8 +78,12 @@
         item.menu = menu
         // The menu is built once, so its titles (the language may have changed) and checkmarks are refreshed as it opens.
         NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: menu, queue: .main) { _ in
-            for mi in menu.items + every.items { if let key = mi.identifier?.rawValue { mi.title = tr(key) } }
+            for mi in menu.items + settings.items + usage.items + every.items { if let key = mi.identifier?.rawValue { mi.title = tr(key) } }
             for choice in languages.items { choice.state = choice.representedObject as? String == Language.current.rawValue ? .on : .off }
+            for choice in usage.items {
+                choice.state = sendsUsageData() == (choice.tag == 1) ? .on : .off
+                choice.toolTip = tr("usage_data_note")
+            }
             accessItem.isHidden = AXIsProcessTrusted()
             accessLine.isHidden = accessItem.isHidden
             loginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
@@ -111,6 +127,8 @@
             about?.close()  // it was built in the old language
             about = nil
         }
+
+        @objc func pickUsageData(_ sender: NSMenuItem) { setUsageData(sender.tag == 1) }
 
         @objc func toggleLogin() {
             let service = SMAppService.mainApp
