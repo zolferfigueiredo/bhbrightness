@@ -1,0 +1,52 @@
+{
+  "version": "1.4.1-beta.2",
+  "date": "2026-12-31",
+  "de": [
+    "BeeHan Brightness zählt jetzt die genutzten Kopien, mit einer zufälligen ID, der App-Version, der macOS-Version und dem Chiptyp. Im Menü unter Einstellungen, Nutzungsdaten kannst du das ausschalten.",
+    "„Sprache“ steht jetzt im Menü unter Einstellungen."
+  ],
+  "en": [
+    "BeeHan Brightness now counts the copies in use, with a random ID, the app’s version, the macOS version and the chip type. You can turn it off in Settings, Usage data, in the menu.",
+    "Language is now in Settings, in the menu."
+  ],
+  "es": [
+    "BeeHan Brightness ahora cuenta las copias en uso, con un ID aleatorio, la versión de la app, la versión de macOS y el tipo de chip. Puedes desactivarlo en Ajustes, Datos de uso, en el menú.",
+    "Idioma ahora está en Ajustes, en el menú."
+  ],
+  "fr": [
+    "BeeHan Brightness compte maintenant les copies utilisées, avec un identifiant aléatoire, la version de l’app, la version de macOS et le type de puce. Vous pouvez le désactiver dans Réglages, Données d’utilisation, dans le menu.",
+    "Langue se trouve maintenant dans Réglages, dans le menu."
+  ],
+  "it": [
+    "BeeHan Brightness ora conta le copie in uso, con un ID casuale, la versione dell’app, la versione di macOS e il tipo di chip. Puoi disattivarlo in Impostazioni, Dati di utilizzo, nel menu.",
+    "Lingua ora è in Impostazioni, nel menu."
+  ],
+  "ja": [
+    "使われているコピーの数を、ランダムなID、アプリのバージョン、macOSのバージョン、チップの種類で数えるようになりました。メニューの「設定」の「使用状況データ」でオフにできます。",
+    "「言語」はメニューの「設定」に移りました。"
+  ],
+  "ko": [
+    "이제 무작위 ID, 앱 버전, macOS 버전, 칩 종류로 사용 중인 앱의 수를 셉니다. 메뉴의 ‘설정’, ‘사용 데이터’에서 끌 수 있습니다.",
+    "‘언어’는 이제 메뉴의 ‘설정’에 있습니다."
+  ],
+  "pl": [
+    "BeeHan Brightness liczy teraz używane kopie na podstawie losowego identyfikatora, wersji aplikacji, wersji macOS i typu układu. Możesz to wyłączyć w menu, w sekcji Ustawienia, Dane o użyciu.",
+    "„Język” jest teraz w menu, w sekcji Ustawienia."
+  ],
+  "pt": [
+    "O BeeHan Brightness agora conta as cópias em uso, com um ID aleatório, a versão do app, a versão do macOS e o tipo de chip. Você pode desativar isso em Ajustes, Dados de uso, no menu.",
+    "Idioma agora fica em Ajustes, no menu."
+  ],
+  "ru": [
+    "Теперь BeeHan Brightness считает используемые копии по случайному ID, версии приложения, версии macOS и типу чипа. Это можно выключить в меню, в разделе «Настройки», «Данные об использовании».",
+    "«Язык» теперь находится в меню, в разделе «Настройки»."
+  ],
+  "uk": [
+    "Тепер BeeHan Brightness рахує копії, якими користуються, за випадковим ID, версією програми, версією macOS і типом чипа. Це можна вимкнути в меню, у розділі «Налаштування», «Дані про використання».",
+    "«Мова» тепер у меню, у розділі «Налаштування»."
+  ],
+  "zh": [
+    "BeeHan Brightness 现在通过随机 ID、应用版本、macOS 版本和芯片类型统计正在使用的副本数。你可以在菜单的“设置”、“使用数据”中将其关闭。",
+    "“语言”现在位于菜单的“设置”中。"
+  ]
+}
