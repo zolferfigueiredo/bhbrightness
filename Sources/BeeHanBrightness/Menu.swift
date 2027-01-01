@@ -58,7 +58,8 @@
         usageItem.submenu = usage
         for mi in [languageItem, usageItem] { settings.addItem(mi) }
         settingsItem.submenu = settings
-        for (seconds, title) in [(86400, "daily"), (604800, "weekly"), (0, "never")] {
+        let hourly = offersHourly(appVersion, defaults) ? [(3600, "hourly")] : []
+        for (seconds, title) in hourly + [(86400, "daily"), (604800, "weekly"), (0, "never")] {
             let choice = menuItem(title, #selector(NSApplication.pickUpdateEvery))
             choice.tag = seconds
             every.addItem(choice)

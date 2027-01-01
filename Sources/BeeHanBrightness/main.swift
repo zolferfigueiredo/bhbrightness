@@ -1,16 +1,14 @@
 #if canImport(AppKit)
     import AppKit
-    import UserNotifications
 
     let app = NSApplication.shared
     app.delegate = appDelegate
-    UNUserNotificationCenter.current().delegate = appDelegate
     item.button?.image = menuBarIcon()
     setUpMenu()
 
-    defaults.register(defaults: ["updateEvery": 604800])
-    let updates = Timer(timeInterval: 3600, target: app, selector: #selector(NSApplication.autoCheck), userInfo: nil, repeats: true)
-    updates.tolerance = 600
+    defaults.register(defaults: ["updateEvery": isBeta(appVersion) ? 86400 : 604800])
+    let updates = Timer(timeInterval: 600, target: app, selector: #selector(NSApplication.autoCheck), userInfo: nil, repeats: true)
+    updates.tolerance = 60
     RunLoop.main.add(updates, forMode: .common)
     rememberBeta(appVersion, in: defaults)
     app.autoCheck()
@@ -20,7 +18,7 @@
     }
 
     // ponytail: one 1 s poll covers trust and gamma resets; move to notifications if it ever costs anything.
-    Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
+    let poll = Timer(timeInterval: 1, repeats: true) { _ in
         // An untrusted tap is still created, with its events silently dropped, so gate on trust.
         if tap == nil, AXIsProcessTrusted() { startTap() }
         guard depth > 0, let d = builtin() else { return }
@@ -28,10 +26,10 @@
         let f = dims[min(depth, dims.count) - 1]  // off keeps the darkest gamma
         if let b = backlight(d), step(b) > dot { depth = 0; gamma(d, 1) } else if abs(gammaTop(d) - f) > 0.01 { gamma(d, f) }  // macOS resets gamma on wake and display changes
     }
+    RunLoop.main.add(poll, forMode: .common)  // while an update question is open too
 
     _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
     DispatchQueue.main.async { app.showUpdateComplete() }  // once the app is running
-    if defaults.bool(forKey: "testNotifications") { Task { _ = await showUpdateNotification(nextPatch(appVersion)) } }
     // No menu bar of its own shows, but its keys still work: Cmd-W and Cmd-Q close the window in front. Quitting would
     // take the brightness keys and sub-zero away.
     let keys = NSMenu()
