@@ -72,7 +72,7 @@ You need:
 - The BeeHan HUD is drawn to the measurements of macOS's classic brightness square, so sub-zero dimming still looks like part of the system.
 - Only the built-in display is touched. External monitors are left alone.
 - The backlight is set through the private DisplayServices framework, so a future macOS update could break it.
-- **Check for updates…** asks GitHub for the newest release and sends nothing about you, and an update downloads from that release. An update installs only if it's signed by the same developer, and only into the copy in Applications. While it installs, a window shows each step under a loading bar; **Reopen** then starts the new version. When an automatic check finds a new version, a notification says so once; clicking it offers Update Now. Before you choose, the question lists what's new in each version since yours, in the app's language.
+- **Check for updates…** asks GitHub for the newest release and sends nothing about you, and an update downloads from that release. An update installs only if it's signed by the same developer, and only into the copy in Applications. While it installs, a window shows each step under a loading bar; **Reopen** then starts the new version. When an automatic check finds a new version, its question opens by itself, once per version. Before you choose, it lists what's new in each version since yours, in the app's language.
 - It counts the copies in use: a random ID made for this copy, that it was installed, updated or used that week, BeeHan Brightness's version, the macOS version and the chip type go to `stats.zolfer.com`: when it's first opened, when it's updated and otherwise once a week. No name, key press or brightness is sent, your IP address isn't stored with it, and the data is deleted after 2 years. **Settings**, **Usage data**, **Off** in the menu stops it, which also deletes the ID.
 
 ## Sub-zero dimming
@@ -95,7 +95,7 @@ macOS stops at its lowest brightness step, the first segment of its brightness i
 - **Settings**: **Language**, with the 12 languages, each named in itself, and **Usage data**, **On** (default) or **Off**.
 - **Launch at login** (from the Applications folder) and **Keep in Dock**.
 - **About BeeHan Brightness**: the version and the website.
-- **Check for updates…**, and **Check automatically** daily, weekly (default) or never.
+- **Check for updates…**, and **Check automatically** daily, weekly or never: daily by default in a beta, weekly in a final version. A beta also has hourly, which stays once you pick it.
 - **Quit BeeHan Brightness**, which puts the normal screen back.
 
 </details>
@@ -111,8 +111,6 @@ It builds the app with `scripts/build.sh`, installs it to `/Applications/BeeHan 
 `./scripts/build.sh` alone installs and quits nothing. It runs the tests, builds the universal app and writes `dist/BeeHanBrightness-<version>.dmg`, which is not notarized, so it's for this Mac only. It signs with the certificate in `SIGN_ID`, or ad hoc without one. `./scripts/build.sh app` stops at the unsigned app in `dist/dmg/`, and `./scripts/build.sh dmg` signs that app and makes the DMG.
 
 To try a change, run `./run.sh`. It builds a debug copy under `.cache/run/` without installing or signing it, quits any running BeeHan and runs the new copy in the foreground. It starts the program inside the app directly rather than through `open`, so the Accessibility permission belongs to your terminal app; grant it there.
-
-`./run.sh -testNotifications YES` also shows the update notification, offering the next version, to check how it reads. The installed app does the same with `open -a "BeeHan Brightness" --args -testNotifications YES` once quit.
 
 Each version's notes are `release-notes/<version>.json`: its `version`, its `date` and, for each of the 12 languages, the same lines saying what changed. Write it in the pull request that raises the version.
 
